@@ -1,0 +1,9 @@
+[workspace]
+title = "A2A_Integration"
+packages = ["a2ademoassistant"]
+
+[[dependency]]
+org = "ballerina"
+name = "a2a"
+version = "0.2.0"
+repository = "local"

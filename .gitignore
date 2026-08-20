@@ -1,0 +1,16 @@
+# Ballerina build artifacts (per-package, but harmless to repeat at workspace root)
+target/
+generated/
+
+# Development-time configuration containing secrets (access tokens, etc.)
+Config.toml
+
+# Development-time tracing toggle, not meant for version control
+trace_enabled.bal
+
+# Scratch/verification logs
+*.log
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+[package]
+org = "anujajayasingheintern"
+name = "a2ademoassistant"
+version = "0.1.0"
+distribution = "2201.13.4"
+title = "A2ADemoAssistant"
+
+[[dependency]]
+org = "ballerina"
+name = "a2a"
+version = "0.2.1"
+repository = "local"
+
+[[dependency]]
+org = "ballerina"
+name = "http"
+version = "2.14.13"
+
+[build-options]
+sticky = true
+observabilityIncluded = true
