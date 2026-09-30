@@ -1,9 +1,9 @@
 [workspace]
 title = "A2A_Integration"
-packages = ["a2ademoassistant"]
+packages = ["a2ademoassistant", "tripplanneragent"]
 
 [[dependency]]
 org = "ballerina"
 name = "a2a"
-version = "0.2.0"
+version = "0.1.0"
 repository = "local"
