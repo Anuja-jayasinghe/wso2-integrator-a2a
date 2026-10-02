@@ -82,7 +82,7 @@ a final answer.
 
 Do not delegate general knowledge or math questions that no available
 agent's skills cover — answer those yourself.`
-    }, model = claudeModel, tools = [agentOnPort10000, agentOnPort11000, aiMcpbasetoolkit], verbose = true
+    }, model = claudeModel, tools = [tripPlannerAgent, aiMcpbasetoolkit], verbose = true
 );
 
 isolated class AiMcpbasetoolkit {

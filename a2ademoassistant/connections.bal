@@ -16,10 +16,17 @@ final AiMcpbasetoolkit aiMcpbasetoolkit = check new ("https://mcp.context7.com/m
 // here instead of ~250 lines of JSON-RPC glue against an a2a:JsonRpcClient
 // the current ballerina/a2a (HTTP+JSON only) doesn't even have anymore.
 //
-// One A2aToolKit instance per agent now, not one instance holding both --
-// the same shape aiMcpbasetoolkit above already has for its one MCP server.
-// See wso2/a2a_toolkit's README for why: A2A's tool surface is
-// protocol-fixed, so each instance's tool names are qualified by its own
-// agent's Card name to stay distinct in the flat `tools` array below.
-final a2a_toolkit:A2aToolKit agentOnPort10000 = check new ("http://localhost:10000");
-final a2a_toolkit:A2aToolKit agentOnPort11000 = check new ("http://localhost:11000");
+// One A2aToolKit instance per agent now, not one instance holding a
+// registry -- the same shape aiMcpbasetoolkit above already has for its
+// one MCP server. See wso2/a2a_toolkit's README for why: A2A's tool
+// surface is protocol-fixed, so each instance's tool names are qualified
+// by its own agent's Card name to stay distinct in the flat `tools` array
+// below -- which is also what lets a second real agent just be added here
+// as another line, with no other file needing to change, once one exists.
+//
+// tripplanneragent/main.bal's own `agentPort` default (9096) is what this
+// points at; the two placeholder ports (10000/11000) this replaced never
+// actually matched any agent that runs in this workspace.
+configurable int tripPlannerAgentPort = 9096;
+final a2a_toolkit:A2aToolKit tripPlannerAgent =
+    check new (string `http://localhost:${tripPlannerAgentPort}`);
